@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (simple & semantic) ---------- */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* brand colors (light / dark purple + white) */
+  --color-lightPurple: #EDE7FF;
+  --color-darkPurple:  #3b0f66;
+  --color-white:       #FFFFFF;
+
+  /* font variables are injected by next/font in app/layout.tsx
+     (use --font-body and --font-heading there) */
+}
+
+/* Dark mode overrides (prefers-color-scheme) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --color-lightPurple: #1F133D;
+    --color-darkPurple:  #A78BFA;
+    --color-white:       #0a0a0a;
+  }
+}
+
+/* Tell Tailwind about theme tokens (Tailwind v4+ CSS-first support) */
+@theme {
+  --color-lightPurple: var(--color-lightPurple);
+  --color-darkPurple: var(--color-darkPurple);
+  --color-white: var(--color-white);
+
+  /* map Tailwind font tokens to next/font-injected variables */
+  --font-body: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+/* ---------- Helpful utility classes & defaults ---------- */
+/* allow using .font-body and .font-heading in markup */
+.font-body {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+.font-heading {
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+}
+
+/* global defaults */
+html, body {
+  height: 100%;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
